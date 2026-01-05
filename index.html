@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Desktop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="desktop">
+        <!-- Draggable Icons -->
+        <div class="icon" data-app="photo-gallery" style="left: 50px; top: 50px;">
+            <div class="icon-image">📷</div>
+            <div class="icon-label">Photo Gallery</div>
+        </div>
+        
+        <div class="icon" data-app="music-player" style="left: 150px; top: 50px;">
+            <div class="icon-image">🎵</div>
+            <div class="icon-label">Music Player</div>
+        </div>
+        
+        <div class="icon" data-app="image-editor" style="left: 250px; top: 50px;">
+            <div class="icon-image">✏️</div>
+            <div class="icon-label">Talented</div>
+        </div>
+        
+        <div class="icon" data-app="text-viewer" style="left: 350px; top: 50px;">
+            <div class="icon-image">📝</div>
+            <div class="icon-label">I Love You So Much</div>
+        </div>
+        
+        <div class="icon" data-app="quiz" style="left: 450px; top: 50px;">
+            <div class="icon-image">❓</div>
+            <div class="icon-label">Quiz</div>
+        </div>
+    </div>
+
+    <!-- Photo Gallery Modal -->
+    <div id="photo-gallery-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Photo Gallery</h2>
+                <button class="close-btn" data-close="photo-gallery-modal">×</button>
+            </div>
+            <div class="photo-container">
+                <button class="nav-arrow left-arrow">←</button>
+                <img id="gallery-photo" src="https://picsum.photos/600/400?random=1" alt="Gallery Photo">
+                <button class="nav-arrow right-arrow">→</button>
+            </div>
+            <div class="photo-counter">
+                <span id="photo-number">1</span> / <span id="total-photos">5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Music Player Modal -->
+    <div id="music-player-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Music Player</h2>
+                <button class="close-btn" data-close="music-player-modal">×</button>
+            </div>
+            <div class="music-player">
+                <div class="album-art">🎵</div>
+                <div class="track-info">
+                    <h3 id="track-title">Beautiful Day</h3>
+                    <p id="track-artist">Cute Music</p>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="time-display">
+                        <span id="current-time">0:00</span>
+                        <span id="total-time">0:00</span>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="prev-btn">⏮</button>
+                    <button class="control-btn play-pause" id="play-pause-btn">▶</button>
+                    <button class="control-btn" id="next-btn">⏭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Editor Modal -->
+    <!-- 
+        TO EDIT IMAGE EDITOR:
+        1. Change the image: Edit the "src" attribute on the <img> tag below
+           - Use your own image: src="your-image.jpg"
+           - Or use an online image URL
+        2. Change the default text: Edit the text inside the <div class="text-overlay"> below
+        3. Note: The text can also be edited by clicking on it in the browser
+           - You can drag the text around on the image
+           - You can click and type to edit the text
+    -->
+    <div id="image-editor-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Talented</h2>
+                <button class="close-btn" data-close="image-editor-modal">×</button>
+            </div>
+            <div class="editor-container">
+                <div class="editable-image-wrapper">
+                    <img src="n7.jpg" alt="Editable Image" id="editable-image">
+                    <!-- Edit the image above by changing the "src" attribute -->
+                    <div class="text-overlay" contenteditable="true" id="editable-text">Look at this beautiful painting my lovely Nikusya painted!</div>
+                    <!-- Edit the default text above -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Text Viewer Modal -->
+    <div id="text-viewer-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>I Love You So Much</h2>
+                <button class="close-btn" data-close="text-viewer-modal">×</button>
+            </div>
+            <div class="text-viewer-container">
+                <textarea id="large-text" class="large-text-area" placeholder="Type your text here...">Thank you for making my life so wonderful. 
+Nikusya, this past year has been one of the best years of my life. You are the loveliest person I've ever met. 
+I love you so much. I'm so glad we met in March, and I'm so glad we started communicating again back in August. 
+I will always be by your side. I want to say, I am ready. I'm ready for the next step in our relationship. I genuinely see a future together with you and I want to make this work out. I believe in this with all my heart. You have my heart.</textarea>
+                <!-- Edit the text above between the <textarea> tags -->
+            </div>
+        </div>
+    </div>
+
+You can edit this text and it will be displayed in a nice, readable format.
+
+Have fun writing! ✨</textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Quiz</h2>
+                <button class="close-btn" data-close="quiz-modal">×</button>
+            </div>
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <h3 id="quiz-question-text">Who's my favorite person in the world?</h3>
+                </div>
+                <div class="quiz-options">
+                    <button class="quiz-option" data-correct="true">Nikusya</button>
+                    <button class="quiz-option" data-correct="true">Nikol</button>
+                    <button class="quiz-option" data-correct="true">Veronika</button>
+                    <button class="quiz-option" data-correct="true">Leyla</button>
+                </div>
+                <div class="quiz-result" id="quiz-result"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
